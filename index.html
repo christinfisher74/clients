@@ -1,333 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Alli" />
-  <title>Alli — Morning Practice</title>
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { background: #f0ebe3; font-family: Georgia, serif; -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { display: none; }
-    .hero { padding: 36px 24px 0; }
-    .eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #888; margin-bottom: 10px; }
-    .hero-title { font-size: 30px; font-weight: normal; line-height: 1.2; margin-bottom: 6px; color: #1a1a1a; }
-    .hero-italic { color: #4a6b56; font-style: italic; }
-    .hero-date { font-size: 14px; color: #888; }
-    .tab-bar { display: flex; border-bottom: 1px solid #ddd; padding: 0 24px; gap: 20px; overflow-x: auto; margin-top: 20px; -webkit-overflow-scrolling: touch; }
-    .tab-btn { padding: 12px 0; font-size: 13px; color: #aaa; border: none; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; white-space: nowrap; font-family: Georgia, serif; margin-bottom: -1px; }
-    .tab-btn.active { color: #1a1a1a; font-weight: bold; border-bottom-color: #3d5a47; }
-    .content { padding: 24px; max-width: 540px; margin: 0 auto; }
-    .pill { display: inline-block; background: #e5e0d8; color: #555; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 20px; margin-bottom: 14px; }
-    .intro { font-size: 15px; color: #555; line-height: 1.6; margin-bottom: 20px; }
-    .check-card { background: #fff; border: 1px solid #e8e2da; border-radius: 16px; padding: 16px 18px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; cursor: pointer; transition: all 0.2s; }
-    .check-card.done { background: #eaf0e8; border-color: #c8d8c2; }
-    .check-icon { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }
-    .check-body { flex: 1; }
-    .check-title { font-size: 15px; font-weight: bold; color: #1a1a1a; margin-bottom: 2px; }
-    .check-card.done .check-title { color: #3d5a47; }
-    .check-desc { font-size: 12px; color: #888; line-height: 1.4; }
-    .toggle { width: 28px; height: 28px; border-radius: 50%; border: 2px solid #ccc; background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; color: transparent; }
-    .check-card.done .toggle { border-color: #3d5a47; background: #3d5a47; color: #fff; }
-    .section-card { background: #fff; border: 1px solid #e8e2da; border-radius: 16px; padding: 18px; margin-bottom: 12px; }
-    .section-title { font-size: 16px; font-weight: bold; color: #1a1a1a; margin-bottom: 4px; }
-    .section-sub { font-size: 11px; color: #888; letter-spacing: 0.5px; margin-bottom: 12px; }
-    .row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #f5f0eb; }
-    .row:last-child { border-bottom: none; }
-    .row-label { font-size: 13px; font-weight: bold; color: #1a1a1a; flex: 1; }
-    .row-note { font-size: 11px; color: #888; margin-top: 2px; line-height: 1.4; }
-    .row-right { font-size: 12px; color: #3d5a47; font-weight: bold; text-align: right; flex-shrink: 0; margin-left: 12px; }
-    .note-box { background: #f7f3ee; border: 1px solid #e8e2da; border-radius: 12px; padding: 14px 16px; margin-top: 14px; font-size: 12px; font-style: italic; color: #666; line-height: 1.6; }
-    .success-box { background: #eaf0e8; border: 1px solid #c8d8c2; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 13px; color: #3d5a47; font-weight: bold; }
-    .saved-badge { font-size: 10px; color: #3d5a47; font-style: italic; text-align: right; margin-top: 6px; }
-    .day-btns { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-    .day-btn { padding: 7px 16px; border-radius: 20px; font-size: 12px; background: #e5e0d8; color: #555; border: none; cursor: pointer; font-family: Georgia, serif; transition: all 0.2s; }
-    .day-btn.active { background: #3d5a47; color: #fff; font-weight: bold; }
-    .warmup-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
-    .warmup-item { font-size: 13px; color: #666; padding: 3px 0; font-style: italic; }
-    .ex-row { padding: 10px 0; border-bottom: 1px solid #f5f0eb; }
-    .ex-row:last-child { border-bottom: none; }
-    .ex-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-    .ex-name { font-size: 13px; font-weight: bold; color: #1a1a1a; }
-    .ex-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
-    .tag { display: inline-block; font-size: 10px; padding: 3px 10px; border-radius: 20px; color: #fff; }
-    .tag-green { background: #3d5a47; }
-    .tag-gray { background: #888; }
-    .tag-olive { background: #6b7c5c; }
-    .ex-note { font-size: 11px; color: #888; line-height: 1.4; }
-    .lift-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .lift-cell { background: rgba(0,0,0,0.04); padding: 8px; border-radius: 6px; font-size: 12px; text-align: center; }
-    .lift-cell.header { background: #3d5a47; color: #fff; font-size: 10px; font-weight: bold; letter-spacing: 0.5px; }
-    .lift-input { background: #f7f3ee; border: 1px solid #e8e2da; border-radius: 6px; color: #1a1a1a; padding: 5px; font-size: 12px; width: 100%; text-align: center; font-family: Georgia, serif; }
-    textarea.lift-input { min-height: 60px; resize: vertical; text-align: left; }
-    .lift-target { font-size: 16px; font-weight: bold; color: #3d5a47; }
-    .arrow { color: #3d5a47; margin-right: 8px; flex-shrink: 0; }
-    .idea-box { background: #fff; border: 1px solid #e8e2da; border-left: 4px solid #3d5a47; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; font-size: 13px; color: #444; line-height: 1.6; }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ali">
+<title>Ali | Feminine Strength Coaching</title>
+<style>
+:root{--bg:#f2eee7;--paper:#fffdfa;--ink:#252923;--muted:#77796f;--green:#405b49;--sage:#e7ede5;--line:#e6e0d6;--sand:#eee7dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{padding:27px 22px 16px;max-width:760px;margin:auto}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:9px}.headline{font:normal 29px Georgia,serif;line-height:1.15}.headline em{color:var(--green)}.sub{font-size:13px;color:var(--muted);margin-top:8px}
+nav{display:flex;gap:7px;overflow:auto;padding:0 18px 12px;max-width:760px;margin:auto}nav button,.switch{border:1px solid var(--line);background:transparent;border-radius:20px;padding:9px 13px;font-size:12px;color:var(--muted);white-space:nowrap}nav button.active,.switch.active{background:var(--green);border-color:var(--green);color:white}
+main{max-width:760px;margin:auto;padding:8px 18px 40px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:17px;margin:0 0 12px}.kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.h2{font:normal 20px Georgia,serif;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.btn{border:0;border-radius:9px;background:var(--green);color:white;padding:10px 14px;font-size:12px;cursor:pointer}.btn.secondary{background:var(--sand);color:var(--ink)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.tag{font-size:10px;border-radius:20px;padding:5px 9px;background:var(--sage);color:var(--green)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.field{width:100%;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;font:13px Arial;color:var(--ink)}textarea.field{min-height:72px;resize:vertical}.field-label{font-size:11px;color:var(--muted);display:block;margin:10px 0 5px}.session{border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.session h3{font:normal 17px Georgia,serif;margin:0 0 4px}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-of-type{margin-top:8px}.exercise-title{font-size:13px;font-weight:700}.loggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}.loggrid input{min-width:0;padding:8px 5px;text-align:center;border:1px solid var(--line);border-radius:7px;font-size:12px}.loghead{font-size:9px;color:var(--muted);text-align:center}.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px}.check input{accent-color:var(--green);margin-top:2px}.hint{padding:12px;border-radius:10px;background:var(--sage);font-size:12px;line-height:1.5;color:#405b49;margin-top:12px}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{font-size:11px;color:var(--muted)}.hidden{display:none!important}
+@media(max-width:430px){.headline{font-size:26px}.grid{grid-template-columns:1fr}.loggrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
 <body>
-
-<div class="hero">
-  <div class="eyebrow">Your Morning Practice</div>
-  <div class="hero-title">Just for <span class="hero-italic">you</span> — before the world.</div>
-  <div class="hero-date" id="today-date"></div>
-</div>
-
-<div class="tab-bar" id="tab-bar"></div>
-<div class="content" id="content"></div>
-
+<header><div class="eyebrow">Feminine Strength Company · Coaching Hub</div><h1 class="headline">Strong, steady, <em>and sustainable.</em></h1><div class="sub" id="date"></div></header>
+<nav id="nav"></nav><main id="app"></main>
 <script>
-document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-US', {weekday:'long',month:'long',day:'numeric'});
-
-const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
-const load = (k,fb) => { try { const v=localStorage.getItem(k); return v?JSON.parse(v):fb; } catch(e){return fb;} };
-const todayKey = () => new Date().toISOString().slice(0,10);
-
-const TABS = ['Ritual','Walk','Nutrition','Fascia','Workouts','Lifts'];
-const TAB_IDS = ['morning','walk','nutrition','fascia','workouts','lifts'];
-let currentTab = load('active_tab6','morning');
-
-function renderTabs() {
-  document.getElementById('tab-bar').innerHTML = TAB_IDS.map((id,i) =>
-    `<button class="tab-btn ${currentTab===id?'active':''}" onclick="switchTab('${id}')">${TABS[i]}</button>`).join('');
-}
-
-function switchTab(id) { currentTab=id; save('active_tab6',id); renderTabs(); renderContent(); }
-
-// ── Morning ───────────────────────────────────────────────────────────────────
-const MORNING_ITEMS = [
-  {id:'water',icon:'💧',title:'16–20 oz Water',desc:'Before coffee. Before anything. Rehydrate from overnight.'},
-  {id:'breathe',icon:'🌬️',title:'360 Breathing — 5 min',desc:'Lying on back, knees bent. Inhale — ribcage expands, belly rises, pelvic floor gently drops. Exhale slowly. Just breathe and feel.'},
-  {id:'pelvic',icon:'🌿',title:'Pelvic Floor Check-In',desc:'One conscious release. Inhale and let the pelvic floor soften. Then one gentle lift on the exhale. Just to reconnect.'},
-  {id:'gut',icon:'🫁',title:'Gut Check',desc:"Rate your digestion 1–5. If it's a 3 or below — flat water today, warm foods first."},
-  {id:'intention',icon:'✨',title:'Set One Intention',desc:'One word or one sentence. Write it or say it out loud. What does your body need from you today?'},
-];
-
-function renderMorning() {
-  const key='morning_checks_'+todayKey();
-  let checked=load(key,{});
-  const done=Object.values(checked).filter(Boolean).length;
-  let html=`<div class="pill">First thing · Every day</div><p class="intro">Before everything else. These are yours. Check them off and start your day from a full place.</p>`;
-  if(done===MORNING_ITEMS.length) html+=`<div class="success-box">✓ Morning ritual complete. Your nervous system thanks you.</div>`;
-  MORNING_ITEMS.forEach(item=>{
-    const on=!!checked[item.id];
-    html+=`<div class="check-card ${on?'done':''}" onclick="toggleMorning('${item.id}')">
-      <div class="check-icon">${item.icon}</div>
-      <div class="check-body"><div class="check-title">${item.title}</div><div class="check-desc">${item.desc}</div></div>
-      <div class="toggle">${on?'✓':''}</div></div>`;
-  });
-  if(done>0) html+=`<div class="saved-badge">✓ Saved automatically</div>`;
-  html+=`<div class="note-box">From Christin: Your morning sets the tone for your nervous system for the entire day. You carry a stressful job into every afternoon — this practice is how you protect your body before the day takes over.</div>`;
-  return html;
-}
-
-window.toggleMorning = function(id) {
-  const key='morning_checks_'+todayKey();
-  let checked=load(key,{});
-  checked[id]=!checked[id];
-  save(key,checked);
-  renderContent();
-};
-
-// ── Walk ──────────────────────────────────────────────────────────────────────
-const WALK_ITEMS = [
-  {id:'walk',icon:'🚶‍♀️',title:'20–30 Minute Walk',desc:'Outdoors when possible. Treadmill is fine. Movement, not pace.'},
-  {id:'nowork',icon:'📵',title:'No Work During Walk',desc:'No emails. No stressful podcasts. Music, something light, or nothing. This is decompression time.'},
-  {id:'water',icon:'💧',title:'Bring Water',desc:'Sparkling or flat — based on your gut today. Lemon or lime. No sweetened drinks.'},
-];
-
-function renderWalk() {
-  const key='walk_checks_'+todayKey();
-  let checked=load(key,{});
-  let html=`<div class="pill">Daily movement</div><p class="intro">Walking is the most underrated tool you have. It lowers cortisol, supports gut motility, and costs you nothing.</p>`;
-  WALK_ITEMS.forEach(item=>{
-    const on=!!checked[item.id];
-    html+=`<div class="check-card ${on?'done':''}" onclick="toggleWalk('${item.id}')">
-      <div class="check-icon">${item.icon}</div>
-      <div class="check-body"><div class="check-title">${item.title}</div><div class="check-desc">${item.desc}</div></div>
-      <div class="toggle">${on?'✓':''}</div></div>`;
-  });
-  const done=Object.values(checked).filter(Boolean).length;
-  if(done>0) html+=`<div class="saved-badge">✓ Saved automatically</div>`;
-  html+=`<div class="section-card"><div class="section-title">On High Stress Days</div><div class="section-sub">When your stress is a 4 or 5</div><p style="font-size:13px;color:#555;line-height:1.6">Walk instead of doing your extra workout. A 30-minute walk when you are running on empty does more for your body than a hard class would. This is not a lesser option — it is the smarter one.</p></div>`;
-  html+=`<div class="section-card"><div class="section-title">Timing</div>
-    <div class="row"><div><div class="row-label">Morning walk</div><div class="row-note">Before cortisol from the workday builds</div></div><div class="row-right">Best</div></div>
-    <div class="row"><div><div class="row-label">After dinner</div><div class="row-note">Supports blood sugar and digestion</div></div><div class="row-right">Great</div></div>
-    <div class="row"><div><div class="row-label">Any time</div><div class="row-note">Done is better than perfect</div></div><div class="row-right">Good</div></div></div>`;
-  return html;
-}
-
-window.toggleWalk = function(id) {
-  const key='walk_checks_'+todayKey();
-  let checked=load(key,{});
-  checked[id]=!checked[id];
-  save(key,checked);
-  renderContent();
-};
-
-// ── Nutrition ─────────────────────────────────────────────────────────────────
-function renderNutrition() {
-  return `<div class="pill">Protein · Fiber · Water</div><p class="intro">Three rules. Every day. In that order.</p>
-    <div class="section-card"><div class="section-title">The Three Rules</div><div class="section-sub">Non-negotiable</div>
-      <div class="row"><div style="display:flex;gap:12px"><div style="background:#3d5a47;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0;margin-top:2px">1</div><div><div class="row-label">Protein first at every meal</div><div class="row-note">Eat protein before anything else. Stabilizes blood sugar, reduces cravings.</div></div></div></div>
-      <div class="row"><div style="display:flex;gap:12px"><div style="background:#3d5a47;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0;margin-top:2px">2</div><div><div class="row-label">Fiber every day</div><div class="row-note">Vegetables, fruit, legumes, whole grains. Aim for 25g+.</div></div></div></div>
-      <div class="row"><div style="display:flex;gap:12px"><div style="background:#3d5a47;color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:bold;flex-shrink:0;margin-top:2px">3</div><div><div class="row-label">Water all day</div><div class="row-note">Half your body weight in ounces. Sparkling with lemon/lime/cranberry counts. Flat on tough gut days.</div></div></div></div>
-    </div>
-    <div class="section-card"><div class="section-title">Protein by Meal</div>
-      <div class="row"><div><div class="row-label">Breakfast</div><div class="row-note">Eggs + egg whites, Greek yogurt, or cottage cheese</div></div><div class="row-right">30–35g</div></div>
-      <div class="row"><div><div class="row-label">Lunch</div><div class="row-note">Chicken, turkey, or fish with vegetables and a complex carb</div></div><div class="row-right">35–40g</div></div>
-      <div class="row"><div><div class="row-label">Dinner</div><div class="row-note">Protein + carb + fat — balanced plate</div></div><div class="row-right">35–40g</div></div>
-      <div class="row"><div><div class="row-label">Snack</div><div class="row-note">Greek yogurt, protein shake, hard boiled eggs</div></div><div class="row-right">20–25g</div></div>
-    </div>
-    <div class="section-card"><div class="section-title">Gut Health Notes</div>
-      <div class="row"><div style="display:flex"><span class="arrow">→</span><span style="font-size:13px;color:#444;line-height:1.5">Chew slowly. Your gut starts in your mouth.</span></div></div>
-      <div class="row"><div style="display:flex"><span class="arrow">→</span><span style="font-size:13px;color:#444;line-height:1.5">Warm foods first in the morning — easier on digestion.</span></div></div>
-      <div class="row"><div style="display:flex"><span class="arrow">→</span><span style="font-size:13px;color:#444;line-height:1.5">Sparkling water is fine on calm gut days. Switch to flat when bloated.</span></div></div>
-      <div class="row"><div style="display:flex"><span class="arrow">→</span><span style="font-size:13px;color:#444;line-height:1.5">Alcohol disrupts gut lining and worsens endo symptoms. Be honest about what it costs you.</span></div></div>
-      <div class="row"><div style="display:flex"><span class="arrow">→</span><span style="font-size:13px;color:#444;line-height:1.5">If your gut is off — track what you ate 24 hours before. Patterns will appear.</span></div></div>
-    </div>`;
-}
-
-// ── Fascia ────────────────────────────────────────────────────────────────────
-function renderFascia() {
-  const gun=[['Upper back & traps','Medium speed. Move slowly. Don\'t park it.','60–90 sec / side'],['Glutes','Just below the waistband. Full glute, not just center.','60 sec / side'],['Hamstrings','Seated or face down. Long strokes sit bone to knee.','60 sec / side'],['Hip flexors','Light pressure. Let it warm up first.','45 sec / side'],['Thoracic spine','Either side of the spine — not directly on it.','60 sec']];
-  const mob=[["Child's Pose",'Knees wide. Breathe into low back. Let hips sink.','60–90 sec'],['Cat-Cow','Inhale into cow, exhale into cat. Move with breath.','10 slow reps'],['Figure Four','Lying on back. Flex foot. Press knee gently away.','60 sec / side'],['Thoracic Rotation','Side lying. Top arm opens to ceiling.','8 reps / side'],['Hip Flexor Stretch','Low lunge. Tuck pelvis. Don\'t arch the low back.','45 sec / side'],['90/90 Hip','Both legs at 90 degrees. Sit tall. Breathe in.','60 sec / side']];
-  let html=`<div class="pill">5–15 min · Fascia release</div><p class="intro">Lymphatic flow · nervous system reset · circulation primer</p>
-    <div class="section-card"><div class="section-title">Massage Gun</div><div class="section-sub">Before workout or evening — not immediately post-workout</div>`;
-  gun.forEach(([a,n,t])=>{ html+=`<div class="row"><div><div class="row-label">${a}</div><div class="row-note">${n}</div></div><div class="row-right">${t}</div></div>`; });
-  html+=`</div><div class="section-card"><div class="section-title">Mobility Sequence</div><div class="section-sub">Hold each. Breathe into it. Let breath create space.</div>`;
-  mob.forEach(([n,note,h])=>{ html+=`<div class="row"><div><div class="row-label">${n}</div><div class="row-note">${note}</div></div><div class="row-right">${h}</div></div>`; });
-  html+=`</div>`;
-  return html;
-}
-
-// ── Workouts ──────────────────────────────────────────────────────────────────
-const WORKOUTS = {
-  BU: {
-    label:'Band Upper Body', sub:'~20 min · Loop bands + long bands',
-    idea:'Low lift, just get moving. Grab your bands and go. Easy win.',
-    warmup:['Band Pull-Apart — 15 reps to open shoulders'],
-    exercises:[
-      {name:'Band Pull-Apart',sets:'3 sets',reps:'15 reps',weight:'Long band',note:'Arms straight. Squeeze shoulder blades. Slow return. Start here — easy win, warms shoulders.'},
-      {name:'Band Chest Press',sets:'3 sets',reps:'12 reps',weight:'Long band',note:'Anchored or standing on band. Press straight out. Exhale on press. Control the return — no breath-hold.'},
-      {name:'Band Row',sets:'3 sets',reps:'12 reps',weight:'Long band',note:'Chest tall. Pull elbows past ribs. Hold 1 sec. Slow release.'},
-      {name:'Band Overhead Press',sets:'3 sets',reps:'10 reps',weight:'Long or loop band',note:'Stand on band. Press straight overhead. Ribs stay down. Exhale on the way up.'},
-      {name:'Band Bicep Curl to Press (combo)',sets:'2 sets',reps:'10 reps',weight:'Loop band',note:'Curl fully, rotate, press overhead in one fluid motion. Optional — only if time and energy allows.'},
-    ]
-  },
-  BL: {
-    label:'Band Lower Body', sub:'~20 min · Loop bands + long bands',
-    idea:'Low lift, just get moving. Lower body activation — all bands, no setup.',
-    warmup:['Hip CARs — 5 / side to open the hips before you load them'],
-    exercises:[
-      {name:'Banded Glute Bridge',sets:'3 sets',reps:'15 reps',weight:'Loop band (knees)',note:'Knees press out against band. Squeeze top 1 sec. Controlled lower. Start here — easy activation.'},
-      {name:'Banded Lateral Walk',sets:'3 sets',reps:'10 / direction',weight:'Loop band (ankles)',note:'Slight hip hinge. Knees track toes. Hips stay level.'},
-      {name:'Band Squat',sets:'3 sets',reps:'12 reps',weight:'Long band (stand on it, handles at shoulders)',note:'Sit back and down. Drive through heels. Exhale on the way up — standard cue.'},
-      {name:'Banded Single-Leg RDL',sets:'3 sets',reps:'8 / side',weight:'Long band (under standing foot)',note:'Hinge. Opposite leg reaches back. Level hips. Same move from your partner sessions — already familiar.'},
-      {name:'Banded Monster Walk',sets:'2 sets',reps:'10 / direction',weight:'Loop band (ankles)',note:'Quarter squat. Step forward and out. Stay low the whole time. Optional finisher if energy allows.'},
-    ]
-  },
-  LM: {
-    label:'Landmine Total Body', sub:'~30 min · For when she wants to hit it hard',
-    idea:'Energy is high — go get it. Landmine total body. Sets the tone for the whole session.',
-    warmup:['World\'s Greatest Stretch — 3 / side','Hip CARs — 5 / side'],
-    exercises:[
-      {name:'Landmine Squat to Press',sets:'3 sets',reps:'10 reps',weight:'_______ lbs',note:'Hold bar at chest. Squat down. Drive up and press overhead in one motion. Full body — sets the tone.'},
-      {name:'Landmine Row (single arm)',sets:'3 sets',reps:'10 / side',weight:'_______ lbs',note:'Hinge. Pull bar to ribs. Squeeze. Slow lower.'},
-      {name:'Landmine Rotational Twist',sets:'3 sets',reps:'10 / side',weight:'_______ lbs',note:'Hold bar at chest. Rotate hips and arms together. Controlled both ways. Core + anti-rotation — you tend to like this one.'},
-      {name:'Landmine Reverse Lunge',sets:'3 sets',reps:'8 / side',weight:'_______ lbs',note:'Bar at chest. Step back. Drop straight down. Drive through front heel.'},
-      {name:'Landmine Press (half kneeling)',sets:'3 sets',reps:'8 / side',weight:'_______ lbs',note:'Kneeling tall. Press bar up and slightly forward. Ribs down. Finisher — shoulder stability under load.'},
-    ]
-  }
-};
-
-function renderWorkouts() {
-  const active=load('wo_day6','BU');
-  const w=WORKOUTS[active]||WORKOUTS.BU;
-  let html=`<div class="pill">September 2026 · Quick Sessions</div>
-    <div class="idea-box">💡 <strong>The idea:</strong> Low lift, just get moving. Grab bands → pick Upper or Lower → ~20 min. If energy is high, hit the Landmine workout instead.</div>
-    <div class="day-btns">
-      <button class="day-btn ${active==='BU'?'active':''}" onclick="switchDay('BU')">Band Upper</button>
-      <button class="day-btn ${active==='BL'?'active':''}" onclick="switchDay('BL')">Band Lower</button>
-      <button class="day-btn ${active==='LM'?'active':''}" onclick="switchDay('LM')">Landmine</button>
-    </div>
-    <div class="section-card">
-      <div class="section-title">${w.label}</div>
-      <div class="section-sub">${w.sub}</div>
-      <div class="warmup-label" style="margin-top:8px">Warm-Up</div>
-      ${w.warmup.map(wu=>`<div class="warmup-item">→ ${wu}</div>`).join('')}
-      <div class="warmup-label" style="margin-top:14px;margin-bottom:4px">Exercises</div>
-      ${w.exercises.map(ex=>`
-        <div class="ex-row">
-          <div class="ex-top"><div class="ex-name">${ex.name}</div><span class="tag tag-green">${ex.sets}</span></div>
-          <div class="ex-tags"><span class="tag tag-gray">${ex.reps}</span><span class="tag tag-olive">${ex.weight}</span></div>
-          <div class="ex-note">${ex.note}</div>
-        </div>`).join('')}
-    </div>
-    <div class="note-box">Exhale on every exertion — avoid breath-holding throughout all three options. Christin's note for you.</div>`;
-  return html;
-}
-
-window.switchDay = function(d) { save('wo_day6',d); renderContent(); };
-
-// ── Lifts ─────────────────────────────────────────────────────────────────────
-function renderLifts() {
-  const week=load('lifts_week6',1);
-  const data=load('lifts_data6',{});
-  const targets={1:'225',2:'230',3:'232',4:'235'};
-  const lifts=[['BB Hip Thrust',targets[week],'lbs · 8 reps'],['Landmine Squat to Press','—','lbs'],['Bent-Over Row','—','lbs'],['Landmine Press','—','lbs / side']];
-  let html=`<div class="pill">September progression</div><p class="intro">Track your lifts week by week. Actual weight, how it felt, and any notes.</p>
-    <div class="day-btns">${[1,2,3,4].map(w=>`<button class="day-btn ${week===w?'active':''}" onclick="switchWeek(${w})">Week ${w}</button>`).join('')}</div>
-    <div class="section-card">
-      <div class="section-title">Week ${week} · Lift Tracker</div>
-      <div class="section-sub">Target → Actual → Feel (1–5)</div>
-      <div class="lift-grid" style="margin-top:12px">
-        <div class="lift-cell header">LIFT</div><div class="lift-cell header">TARGET</div><div class="lift-cell header">ACTUAL</div><div class="lift-cell header">FEEL</div>
-      </div>`;
-  lifts.forEach(([name,target,unit],i)=>{
-    const a=data[`w${week}_a${i}`]||'';
-    const f=data[`w${week}_f${i}`]||'';
-    html+=`<div class="lift-grid">
-      <div class="lift-cell" style="text-align:left;font-size:11px">${name}<br><span style="color:#888;font-size:9px">${unit}</span></div>
-      <div class="lift-cell lift-target">${target}</div>
-      <div class="lift-cell"><input class="lift-input" placeholder="___" value="${a}" onchange="saveLifts('a${i}',this.value)"></div>
-      <div class="lift-cell"><input class="lift-input" placeholder="1–5" value="${f}" onchange="saveLifts('f${i}',this.value)"></div>
-    </div>`;
-  });
-  const notes=data[`w${week}_notes`]||'';
-  html+=`<div style="margin-top:12px"><div class="warmup-label">Session Notes</div>
-    <textarea class="lift-input" placeholder="How did it feel? What moved well? What was hard?" onchange="saveLifts('notes',this.value)">${notes}</textarea>
-  </div></div>
-  <div class="note-box">Hip thrust progression: 225 → 230 → 232 → 235. You already hit 235 fresh. This month we own it mid-ladder — after 33 prior reps. That is a completely different kind of strong.</div>`;
-  return html;
-}
-
-window.switchWeek = function(w) { save('lifts_week6',w); renderContent(); };
-window.saveLifts = function(key,val) {
-  const week=load('lifts_week6',1);
-  const data=load('lifts_data6',{});
-  data[`w${week}_${key}`]=val;
-  save('lifts_data6',data);
-};
-
-// ── Render ────────────────────────────────────────────────────────────────────
-function renderContent() {
-  const c=document.getElementById('content');
-  switch(currentTab) {
-    case 'morning': c.innerHTML=renderMorning(); break;
-    case 'walk': c.innerHTML=renderWalk(); break;
-    case 'nutrition': c.innerHTML=renderNutrition(); break;
-    case 'fascia': c.innerHTML=renderFascia(); break;
-    case 'workouts': c.innerHTML=renderWorkouts(); break;
-    case 'lifts': c.innerHTML=renderLifts(); break;
-  }
-}
-
-renderTabs();
-renderContent();
-</script>
-</body>
-</html>
+(function(){
+const KEY='ali_coaching_v1';
+const defaults={view:'client',tab:'today',checkins:{},sessions:[
+{id:'coach',name:'Coached Strength Session',type:'With Christin',when:'Schedule with Christin',duration:'As programmed',items:[]},
+{id:'independent1',name:'Independent Strength 1',type:'On your own',when:'Choose a realistic time',duration:'To be assigned',items:[]},
+{id:'independent2',name:'Independent Strength 2',type:'On your own',when:'Choose a realistic time',duration:'To be assigned',items:[]}
+],logs:{},completed:{},weekNote:''};
+let state=read();
+function read(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return JSON.parse(JSON.stringify(defaults))}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function day(){return new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}
+document.getElementById('date').textContent=day();
+const tabs=[['today','Today'],['training','Training'],['progress','Progress'],['coach','Coach Hub']];
+function nav(){document.getElementById('nav').innerHTML=tabs.map(t=>'<button class="'+(state.tab===t[0]?'active':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');}
+function checkin(){let d=state.checkins[dateKey()]||{};return '<section class="panel"><div class="kicker">Daily check-in · '+day()+'</div><h2 class="h2">What does today realistically have room for?</h2><p class="muted">A quick pulse check. This is information, not another task to perfect.</p><label class="field-label">Energy today</label><select class="field" id="energy"><option value="">Choose one</option>'+['Low','Steady','Good','High'].map(x=>'<option '+(d.energy===x?'selected':'')+'>'+x+'</option>').join('')+'</select><label class="field-label">How much time do you realistically have for movement?</label><select class="field" id="time"><option value="">Choose one</option>'+['5–10 minutes','15–20 minutes','30 minutes','More than 30 minutes','Rest day / no time today'].map(x=>'<option '+(d.time===x?'selected':'')+'>'+x+'</option>').join('')+'</select><label class="field-label">Stress level</label><select class="field" id="stress"><option value="">Choose one</option>'+['Low','Moderate','High'].map(x=>'<option '+(d.stress===x?'selected':'')+'>'+x+'</option>').join('')+'</select><label class="field-label">Anything you want Christin to know? (optional)</label><textarea class="field" id="note" placeholder="A quick note...">'+esc(d.note||'')+'</textarea><div class="bar" style="margin-top:12px"><button class="btn" id="savecheck">Save check-in</button><span class="small" id="saved"></span></div></section>'}
+function today(){return '<section class="panel"><div class="kicker">Your current season</div><h2 class="h2">A new work rhythm</h2><p class="muted">Your new job brings a less stressful workday, but the longer commute and earlier wake-up make mornings tighter. Your plan should fit that reality. You do not need to squeeze a full routine into an already-short morning.</p><div class="hint"><b>Keep mornings simple.</b> A few minutes to get ready for the day is enough. Your strength sessions can happen at a time that works around your commute and energy.</div></section>'+checkin()+'<section class="panel"><div class="kicker">Weekly strength rhythm</div><h2 class="h2">Three strength sessions</h2><div class="row"><div><b>1 coached session</b><div class="small">With Christin</div></div><span class="tag">1× weekly</span></div><div class="row"><div><b>2 independent sessions</b><div class="small">Completed in a realistic available window</div></div><span class="tag">2× weekly</span></div><p class="muted" style="margin-top:10px">The exact days and times can flex with work, commute, and the week ahead.</p></section>'}
+function training(){let html='<section class="panel"><div class="kicker">Strength training</div><h2 class="h2">Three sessions. One consistent week.</h2><p class="muted">The session cards are ready for Christin to assign the current exercises. No old exercise plan has been assumed to be current.</p></section>';state.sessions.forEach(s=>{html+='<section class="session"><div class="bar"><span class="tag">'+esc(s.type)+'</span><span class="small">'+esc(s.duration)+'</span></div><h3>'+esc(s.name)+'</h3><div class="small">'+esc(s.when)+'</div>';if(!s.items.length)html+='<p class="muted" style="margin-top:10px">Exercises will appear here when your current program is assigned.</p>';s.items.forEach((e,i)=>{html+='<div class="exercise"><div class="exercise-title">'+esc(e.name)+'</div><div class="muted">'+esc(e.sets||'')+' · '+esc(e.reps||'')+(e.cue?' · '+esc(e.cue):'')+'</div><div class="loggrid"><div class="loghead">SET</div><div class="loghead">REPS</div><div class="loghead">WEIGHT</div><div class="loghead">DIFFICULTY</div>';for(let n=1;n<=3;n++){let l=state.logs[s.id+'_'+i+'_'+n]||{};html+='<div class="loghead">'+n+'</div><input aria-label="Reps" placeholder="Reps" data-log="'+s.id+'_'+i+'_'+n+'" data-field="reps" value="'+esc(l.reps||'')+'"><input aria-label="Weight" placeholder="Weight" data-log="'+s.id+'_'+i+'_'+n+'" data-field="weight" value="'+esc(l.weight||'')+'"><select aria-label="Difficulty" data-log="'+s.id+'_'+i+'_'+n+'" data-field="difficulty"><option value="">—</option>'+['1','2','3','4','5'].map(v=>'<option '+(l.difficulty===v?'selected':'')+'>'+v+'</option>').join('')+'</select>'}html+='</div></div>'});html+='<label class="check"><input type="checkbox" data-complete="'+s.id+'" '+(state.completed[s.id]?'checked':'')+'> Mark this session complete</label></section>'});return html}
+function progress(){let done=Object.values(state.completed).filter(Boolean).length;let total=state.sessions.length;let logCount=Object.keys(state.logs).filter(k=>state.logs[k]&&Object.values(state.logs[k]).some(Boolean)).length;return '<section class="panel"><div class="kicker">Training consistency</div><h2 class="h2">Progress without the noise</h2><div class="grid"><div class="panel" style="margin:0;background:var(--sage)"><div class="kicker">Sessions marked complete</div><div style="font:30px Georgia;color:var(--green)">'+done+'</div><div class="small">of 3 planned sessions</div></div><div class="panel" style="margin:0;background:var(--sand)"><div class="kicker">Logged set entries</div><div style="font:30px Georgia">'+logCount+'</div><div class="small">Reps, load and difficulty</div></div></div><label class="field-label">Weekly reflection</label><textarea class="field" id="weeknote" placeholder="What went well? What needs adjusting next week?">'+esc(state.weekNote)+'</textarea><button class="btn" id="saveweek" style="margin-top:10px">Save reflection</button></section><section class="panel"><h2 class="h2">A useful measure of progress</h2><p class="muted">Showing up, recording your work, and gradually building strength are the focus. No weigh-ins or body measurements are included in this hub.</p></section>'}
+function coach(){let html='<section class="panel"><div class="kicker">Coach view · same browser/device</div><h2 class="h2">Manage Ali’s training</h2><p class="muted">Edit session names, timing, and exercise prescriptions. Updates are saved in this browser. This page does not currently sync to a separate device or account.</p></section>';state.sessions.forEach(s=>{html+='<section class="panel"><h2 class="h2">'+esc(s.name)+'</h2><label class="field-label">Session title</label><input class="field" data-session="'+s.id+'" data-prop="name" value="'+esc(s.name)+'"><label class="field-label">Timing / schedule note</label><input class="field" data-session="'+s.id+'" data-prop="when" value="'+esc(s.when)+'"><label class="field-label">Duration</label><input class="field" data-session="'+s.id+'" data-prop="duration" value="'+esc(s.duration)+'">';s.items.forEach((e,i)=>{html+='<div class="exercise"><b class="small">EXERCISE '+(i+1)+'</b><label class="field-label">Exercise name</label><input class="field" data-ex="'+s.id+'_'+i+'" data-prop="name" value="'+esc(e.name)+'"><div class="grid"><div><label class="field-label">Sets</label><input class="field" data-ex="'+s.id+'_'+i+'" data-prop="sets" value="'+esc(e.sets||'')+'"></div><div><label class="field-label">Reps</label><input class="field" data-ex="'+s.id+'_'+i+'" data-prop="reps" value="'+esc(e.reps||'')+'"></div></div><label class="field-label">Coaching cue / instructions</label><textarea class="field" data-ex="'+s.id+'_'+i+'" data-prop="cue">'+esc(e.cue||'')+'</textarea></div>'});html+='<button class="btn secondary" data-add="'+s.id+'">Add exercise</button></section>'});html+='<section class="panel"><h2 class="h2">Ali’s current schedule considerations</h2><p class="muted">Less stressful job · longer commute · earlier wake-up · less morning time. Keep morning expectations light and offer flexible training windows. Avoid making early-morning workouts the default.</p></section>';return html}
+function dateKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function render(){nav();let a=document.getElementById('app');a.innerHTML=state.tab==='today'?today():state.tab==='training'?training():state.tab==='progress'?progress():coach();bind()}
+function bind(){document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{state.tab=b.dataset.tab;save();render()});let sb=document.getElementById('savecheck');if(sb)sb.onclick=()=>{state.checkins[dateKey()]={energy:val('energy'),time:val('time'),stress:val('stress'),note:val('note')};save();document.getElementById('saved').textContent='Saved';};document.querySelectorAll('[data-log]').forEach(el=>el.onchange=()=>{let k=el.dataset.log;state.logs[k]=state.logs[k]||{};state.logs[k][el.dataset.field]=el.value;save()});document.querySelectorAll('[data-complete]').forEach(el=>el.onchange=()=>{state.completed[el.dataset.complete]=el.checked;save()});let sw=document.getElementById('saveweek');if(sw)sw.onclick=()=>{state.weekNote=val('weeknote');save();sw.textContent='Saved'};document.querySelectorAll('[data-session]').forEach(el=>el.onchange=()=>{let s=state.sessions.find(x=>x.id===el.dataset.session);s[el.dataset.prop]=el.value;save()});document.querySelectorAll('[data-ex]').forEach(el=>el.onchange=()=>{let p=el.dataset.ex.split('_'),s=state.sessions.find(x=>x.id===p[0]),e=s.items[Number(p[1])];e[el.dataset.prop]=el.value;save()});document.querySelectorAll('[data-add]').forEach(el=>el.onclick=()=>{let s=state.sessions.find(x=>x.id===el.dataset.add);s.items.push({name:'New exercise',sets:'3',reps:'8–12',cue:''});save();render()})}
+function val(id){let e=document.getElementById(id);return e?e.value:''}
+render();
+})();
+</script></main></body></html>
